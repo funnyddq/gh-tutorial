@@ -39,6 +39,7 @@ export default {
       return
     }
     const base = siteData.base
+    const zh = zhPrefix(base)
 
     function init() {
       const path = location.pathname
@@ -55,7 +56,7 @@ export default {
       if (isRoot(path, base)) {
         if (/^zh/i.test(navigator.language || '')) {
           localStorage.setItem(KEY, 'zh-CN')
-          location.replace(zhPrefix(base))
+          location.replace(zh)
           return
         }
         localStorage.setItem(KEY, 'en')
@@ -67,10 +68,32 @@ export default {
 
     init()
 
+    // The language switcher links to a locale root and can trigger a full page
+    // reload, so persist the target locale before the navigation happens. This
+    // keeps init() from bouncing the user straight back to the previous locale.
+    document.addEventListener(
+      'click',
+      (event) => {
+        const target = event.target as Element | null
+        const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null
+        if (!anchor) return
+        const href = anchor.getAttribute('href')
+        if (!href) return
+        if (href === base || href === base + 'index.html') {
+          localStorage.setItem(KEY, 'en')
+        } else if (href === zh || href === zh + 'index.html') {
+          localStorage.setItem(KEY, 'zh-CN')
+        }
+      },
+      true
+    )
+
+    // Record the chosen locale on every SPA route change.
     router.afterEach(() => {
       localStorage.setItem(KEY, localeOf(location.pathname, base))
     })
 
+    // Follow language changes made in another tab or window.
     window.addEventListener('storage', (event) => {
       const value = event.newValue
       if (event.key !== KEY || (value !== 'zh-CN' && value !== 'en')) {
