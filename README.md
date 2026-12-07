@@ -2,7 +2,7 @@
 
 GitHub CLI（`gh`）使用指南，双语文档站点（中文 / English），基于 **gh v2.106.1** 整理。
 
-在线文档：<https://<你的GitHub用户名>.github.io/gh-tutorial/>
+在线文档：<https://funnyddq.github.io/gh-tutorial/>
 
 ## 内容概览
 
@@ -26,4 +26,4 @@ npm run docs:preview  # 预览构建结果
 
 ## 部署
 
-推送 `main` 分支后，GitHub Actions 会自动构建并部署到 GitHub Pages。首次使用需在仓库 Settings → Pages 中将 Source 设为 “GitHub Actions”。
+推送 `master` 分支后，GitHub Actions 会自动构建并部署到 GitHub Pages。首次使用需在仓库 Settings → Pages 中将 Source 设为 “GitHub Actions”。
