@@ -20,10 +20,10 @@ export default defineConfig({
   var isRoot = p === base || p === base + 'index.html'
 
   if (isZh) {
-    localStorage.setItem(KEY, 'zh')
+    localStorage.setItem(KEY, 'zh-CN')
   } else if (isRoot) {
     var saved = localStorage.getItem(KEY)
-    var preferZh = saved === 'zh' || (saved === null && /^zh/i.test(navigator.language || ''))
+    var preferZh = saved === 'zh-CN' || (saved === null && /^zh/i.test(navigator.language || ''))
     if (preferZh) {
       location.replace(zh)
       return
