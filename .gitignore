@@ -1,6 +1,8 @@
+.vscode/
+.idea/
 node_modules/
 temp/
-tmp./
+tmp/
 
 docs/.vitepress/dist/
 docs/.vitepress/cache/
