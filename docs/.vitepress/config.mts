@@ -7,35 +7,6 @@ export default defineConfig({
   description: 'GitHub CLI (gh) tutorial',
   base,
 
-  head: [
-    [
-      'script',
-      {},
-      `(function () {
-  var KEY = 'gh-tutorial-lang'
-  var base = ${JSON.stringify(base)}
-  var p = location.pathname
-  var zh = base + 'zh-CN/'
-  var isZh = p.indexOf(zh) === 0
-  var isRoot = p === base || p === base + 'index.html'
-
-  if (isZh) {
-    localStorage.setItem(KEY, 'zh-CN')
-  } else if (isRoot) {
-    var saved = localStorage.getItem(KEY)
-    var preferZh = saved === 'zh-CN' || (saved === null && /^zh/i.test(navigator.language || ''))
-    if (preferZh) {
-      location.replace(zh)
-      return
-    }
-    localStorage.setItem(KEY, 'en')
-  } else {
-    localStorage.setItem(KEY, 'en')
-  }
-})()`
-    ]
-  ],
-
   locales: {
     root: {
       label: 'English',
