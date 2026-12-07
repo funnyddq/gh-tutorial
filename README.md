@@ -6,7 +6,21 @@ GitHub CLI（`gh`）使用指南，双语文档站点（中文 / English），�
 
 ## 内容概览
 
-覆盖 `gh` 常用命令：安装与更新、登录与认证、仓库、Issue、Pull Request、Release、Gist、组织、标签、Discussion、Projects、规则集、GitHub Actions、密钥与变量、搜索、API 调用、别名与配置、扩展、SSH/GPG、浏览器与状态、Codespaces、产物证明、事件监听、Agent Skills/Tasks、Copilot CLI，以及退出码、环境变量、实用组合示例等。
+| 主题 | 涵盖内容 |
+|------|----------|
+| 快速开始 | 安装与更新、登录与认证 |
+| 仓库 | 创建、克隆、fork、配置仓库 |
+| Issue | 创建、查看、管理 Issue |
+| Pull Request | 创建、审查、合并 PR |
+| Release 与 Gist | 发布版本、管理代码片段 |
+| 组织、标签与 Discussion | 组织管理、标签、讨论 |
+| Projects 与规则集 | 项目管理、仓库规则集 |
+| Actions、密钥与搜索 | 工作流、密钥与变量、搜索 |
+| API 调用 | `gh api` 用法 |
+| 别名、配置与扩展 | alias、config、extension |
+| SSH/GPG、浏览器与状态、Codespaces | 密钥管理、登录状态、Codespaces |
+| 产物证明、事件与 Copilot | attestation、事件监听、Skills/Tasks、copilot |
+| 参考 | 退出码、环境变量、组合示例 |
 
 ## 本地运行
 
