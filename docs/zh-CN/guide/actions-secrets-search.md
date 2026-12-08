@@ -74,10 +74,29 @@ gh secret list
 # 设置密钥
 gh secret set API_KEY
 gh secret set API_KEY --body "secret-value"         # 直接传值
-echo "secret-value" | gh secret set API_KEY          # 通过管道
 gh secret set API_KEY --env production              # 环境级密钥
 gh secret set API_KEY --org my-org                  # 组织级密钥
+```
 
+通过管道从 stdin 读取值（语法因平台而异）：
+
+::: code-group
+
+```bash [macOS / Linux]
+echo "secret-value" | gh secret set API_KEY
+```
+
+```powershell [Windows PowerShell]
+"secret-value" | gh secret set API_KEY
+```
+
+```bat [Windows CMD]
+echo secret-value | gh secret set API_KEY
+```
+
+:::
+
+```bash
 # 删除密钥
 gh secret delete API_KEY
 

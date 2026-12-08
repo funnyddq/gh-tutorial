@@ -6,18 +6,37 @@
 # 列出 SSH 密钥
 gh ssh-key list
 
-# 添加 SSH 密钥
-gh ssh-key add ~/.ssh/id_ed25519.pub
-gh ssh-key add ~/.ssh/id_ed25519.pub --title "我的电脑"
-
 # 删除 SSH 密钥
 gh ssh-key delete <key-id>
 
 # GPG 密钥
 gh gpg-key list
-gh gpg-key add ~/public-key.asc
 gh gpg-key delete <key-id>
 ```
+
+从本地文件添加 SSH / GPG 密钥，主目录路径写法因平台而异：
+
+::: code-group
+
+```bash [macOS / Linux]
+gh ssh-key add ~/.ssh/id_ed25519.pub
+gh ssh-key add ~/.ssh/id_ed25519.pub --title "我的电脑"
+gh gpg-key add ~/public-key.asc
+```
+
+```powershell [Windows PowerShell]
+gh ssh-key add "$HOME\.ssh\id_ed25519.pub"
+gh ssh-key add "$HOME\.ssh\id_ed25519.pub" --title "我的电脑"
+gh gpg-key add "$HOME\public-key.asc"
+```
+
+```bat [Windows CMD]
+gh ssh-key add "%USERPROFILE%\.ssh\id_ed25519.pub"
+gh ssh-key add "%USERPROFILE%\.ssh\id_ed25519.pub" --title "我的电脑"
+gh gpg-key add "%USERPROFILE%\public-key.asc"
+```
+
+:::
 
 ## 浏览器与状态
 
@@ -72,8 +91,23 @@ gh codespace rebuild --codespace <name> --full   # 完全重建（清除缓存�
 # 在本地与 Codespace 之间复制文件
 gh codespace cp local-file.txt remote:/workspaces/repo/
 gh codespace cp -r local-dir remote:/workspaces/repo/    # 复制目录需 -r
-gh codespace cp -e 'remote:~/*.go' ./gofiles/            # -e 在远端展开通配符
+```
 
+在远端展开通配符（`~` 为远端主目录），引号写法在 CMD 中不同：
+
+::: code-group
+
+```bash [macOS / Linux / PowerShell]
+gh codespace cp -e 'remote:~/*.go' ./gofiles/
+```
+
+```bat [Windows CMD]
+gh codespace cp -e "remote:~/*.go" ./gofiles/
+```
+
+:::
+
+```bash
 # 打开 JupyterLab
 gh codespace jupyter --codespace <name>
 

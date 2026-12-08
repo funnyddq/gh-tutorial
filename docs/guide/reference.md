@@ -2,12 +2,27 @@
 
 ## Other Commands
 
-```bash
-# Generate shell completion scripts
-gh completion -s bash > ~/.bash_completion
-gh completion -s zsh > ~/.zshrc
-gh completion -s powershell | Out-String | Invoke-Expression
+Generate a shell completion script (command differs by shell):
 
+::: code-group
+
+```bash [Bash]
+gh completion -s bash > ~/.bash_completion
+```
+
+```bash [Zsh]
+gh completion -s zsh > ~/.zshrc
+```
+
+```powershell [PowerShell]
+gh completion -s powershell | Out-String | Invoke-Expression
+```
+
+:::
+
+View third-party licenses and preview experimental features:
+
+```bash
 # View third-party licenses
 gh licenses
 
@@ -78,11 +93,29 @@ gh pr list --json title,author --jq '.[] | .title'
 
 # Use template output
 gh issue list --template '{{.number}}: {{.title}}'
+```
 
-# Non-interactive mode (for scripts)
+Non-interactive mode for scripts (syntax differs by platform):
+
+::: code-group
+
+```bash [macOS / Linux]
 GH_PROMPT_DISABLED=1 gh pr create --title "x" --body "y"
+# or keep stdin non-interactive
 gh pr create --title "x" --body "y" </dev/null
 ```
+
+```powershell [Windows PowerShell]
+$env:GH_PROMPT_DISABLED = 1
+gh pr create --title "x" --body "y"
+```
+
+```bat [Windows CMD]
+set GH_PROMPT_DISABLED=1
+gh pr create --title "x" --body "y"
+```
+
+:::
 
 ### Common Environment Variables
 

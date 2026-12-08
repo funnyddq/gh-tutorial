@@ -48,9 +48,28 @@ gh repo set-default owner/repo
 
 # Manage deploy keys
 gh repo deploy-key list
-gh repo deploy-key add ~/.ssh/id_ed25519.pub --title "CI"
 gh repo deploy-key delete <key-id>
+```
 
+Add a deploy key from a local file — the home directory path differs by platform:
+
+::: code-group
+
+```bash [macOS / Linux]
+gh repo deploy-key add ~/.ssh/id_ed25519.pub --title "CI"
+```
+
+```powershell [Windows PowerShell]
+gh repo deploy-key add "$HOME\.ssh\id_ed25519.pub" --title "CI"
+```
+
+```bat [Windows CMD]
+gh repo deploy-key add "%USERPROFILE%\.ssh\id_ed25519.pub" --title "CI"
+```
+
+:::
+
+```bash
 # Manage autolink references
 gh repo autolink list
 gh repo autolink create TICKET- "https://example.com/TICKET?query=<num>"        # alphanumeric (A-Z/0-9/-)

@@ -6,18 +6,37 @@
 # List SSH keys
 gh ssh-key list
 
-# Add an SSH key
-gh ssh-key add ~/.ssh/id_ed25519.pub
-gh ssh-key add ~/.ssh/id_ed25519.pub --title "My computer"
-
 # Delete an SSH key
 gh ssh-key delete <key-id>
 
 # GPG keys
 gh gpg-key list
-gh gpg-key add ~/public-key.asc
 gh gpg-key delete <key-id>
 ```
+
+Add an SSH or GPG key from a local file — the home directory path differs by platform:
+
+::: code-group
+
+```bash [macOS / Linux]
+gh ssh-key add ~/.ssh/id_ed25519.pub
+gh ssh-key add ~/.ssh/id_ed25519.pub --title "My computer"
+gh gpg-key add ~/public-key.asc
+```
+
+```powershell [Windows PowerShell]
+gh ssh-key add "$HOME\.ssh\id_ed25519.pub"
+gh ssh-key add "$HOME\.ssh\id_ed25519.pub" --title "My computer"
+gh gpg-key add "$HOME\public-key.asc"
+```
+
+```bat [Windows CMD]
+gh ssh-key add "%USERPROFILE%\.ssh\id_ed25519.pub"
+gh ssh-key add "%USERPROFILE%\.ssh\id_ed25519.pub" --title "My computer"
+gh gpg-key add "%USERPROFILE%\public-key.asc"
+```
+
+:::
 
 ## Browse & Status
 
@@ -72,8 +91,23 @@ gh codespace rebuild --codespace <name> --full   # full rebuild (clear cached im
 # Copy files between local and the codespace
 gh codespace cp local-file.txt remote:/workspaces/repo/
 gh codespace cp -r local-dir remote:/workspaces/repo/    # use -r for directories
-gh codespace cp -e 'remote:~/*.go' ./gofiles/            # -e expands globs on the remote
+```
 
+Expand a glob on the remote (`~` is the remote home). Quoting differs in CMD:
+
+::: code-group
+
+```bash [macOS / Linux / PowerShell]
+gh codespace cp -e 'remote:~/*.go' ./gofiles/
+```
+
+```bat [Windows CMD]
+gh codespace cp -e "remote:~/*.go" ./gofiles/
+```
+
+:::
+
+```bash
 # Open JupyterLab
 gh codespace jupyter --codespace <name>
 

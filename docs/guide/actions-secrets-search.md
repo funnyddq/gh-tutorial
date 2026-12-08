@@ -74,10 +74,29 @@ gh secret list
 # Set a secret
 gh secret set API_KEY
 gh secret set API_KEY --body "secret-value"         # pass the value directly
-echo "secret-value" | gh secret set API_KEY          # via pipe
 gh secret set API_KEY --env production              # environment-level secret
 gh secret set API_KEY --org my-org                  # organization-level secret
+```
 
+Read the value from stdin via a pipe (syntax differs by platform):
+
+::: code-group
+
+```bash [macOS / Linux]
+echo "secret-value" | gh secret set API_KEY
+```
+
+```powershell [Windows PowerShell]
+"secret-value" | gh secret set API_KEY
+```
+
+```bat [Windows CMD]
+echo secret-value | gh secret set API_KEY
+```
+
+:::
+
+```bash
 # Delete a secret
 gh secret delete API_KEY
 

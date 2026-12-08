@@ -2,17 +2,24 @@
 
 ## 安装与更新
 
-```bash
-# Windows（Winget）
+::: code-group
+
+```powershell [Windows（Winget）]
 winget install --id GitHub.cli
+# 更新：winget upgrade GitHub.cli
+```
 
-# Windows（Chocolatey）
+```powershell [Windows（Chocolatey）]
 choco install gh
+# 更新：choco upgrade gh
+```
 
-# macOS（Homebrew）
+```bash [macOS（Homebrew）]
 brew install gh
+# 更新：brew upgrade gh
+```
 
-# Linux（Debian/Ubuntu）
+```bash [Linux（Debian/Ubuntu）]
 (type -p wget >/dev/null || (sudo apt update && sudo apt-get install wget -y)) \
   && sudo mkdir -p -m 755 /etc/apt/keyrings \
   && wget -qO- https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null \
@@ -20,14 +27,14 @@ brew install gh
   && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
   && sudo apt update \
   && sudo apt install gh -y
+# 更新：sudo apt update && sudo apt install gh -y
+```
 
-# 更新到最新版本（gh 本身没有内置升级命令）
-# brew upgrade gh
-# winget upgrade GitHub.cli
-# choco upgrade gh
-# sudo apt update && sudo apt install gh -y
+:::
 
-# 查看版本
+gh 本身没有内置升级命令，重新执行安装命令即为更新。查看版本：
+
+```bash
 gh --version
 ```
 
@@ -36,9 +43,6 @@ gh --version
 ```bash
 # 交互式登录（按提示选择 GitHub.com / 企业版、HTTPS 或 SSH、浏览器或 token 认证）
 gh auth login
-
-# 使用 token 直接登录（通过管道）
-echo "$GITHUB_TOKEN" | gh auth login --with-token
 
 # 查看当前登录状态和账号
 gh auth status
@@ -62,3 +66,21 @@ gh auth login --hostname github.example.com
 # 设置 git 使用 gh 作为凭证助手（登录时通常已自动配置）
 gh auth setup-git
 ```
+
+通过环境变量中的 token 非交互登录，管道语法因平台而异：
+
+::: code-group
+
+```bash [macOS / Linux]
+echo "$GITHUB_TOKEN" | gh auth login --with-token
+```
+
+```powershell [Windows PowerShell]
+$env:GITHUB_TOKEN | gh auth login --with-token
+```
+
+```bat [Windows CMD]
+echo %GITHUB_TOKEN% | gh auth login --with-token
+```
+
+:::

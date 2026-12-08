@@ -2,12 +2,27 @@
 
 ## 其他命令
 
-```bash
-# 生成 shell 补全脚本
-gh completion -s bash > ~/.bash_completion
-gh completion -s zsh > ~/.zshrc
-gh completion -s powershell | Out-String | Invoke-Expression
+生成 shell 补全脚本（命令因 shell 而异）：
 
+::: code-group
+
+```bash [Bash]
+gh completion -s bash > ~/.bash_completion
+```
+
+```bash [Zsh]
+gh completion -s zsh > ~/.zshrc
+```
+
+```powershell [PowerShell]
+gh completion -s powershell | Out-String | Invoke-Expression
+```
+
+:::
+
+查看第三方许可证、预览实验性功能：
+
+```bash
 # 查看第三方许可证
 gh licenses
 
@@ -78,11 +93,29 @@ gh pr list --json title,author --jq '.[] | .title'
 
 # 使用模板输出
 gh issue list --template '{{.number}}: {{.title}}'
+```
 
-# 非交互模式（脚本中使用）
+脚本中使用的非交互模式（语法因平台而异）：
+
+::: code-group
+
+```bash [macOS / Linux]
 GH_PROMPT_DISABLED=1 gh pr create --title "x" --body "y"
+# 或让 stdin 保持非交互
 gh pr create --title "x" --body "y" </dev/null
 ```
+
+```powershell [Windows PowerShell]
+$env:GH_PROMPT_DISABLED = 1
+gh pr create --title "x" --body "y"
+```
+
+```bat [Windows CMD]
+set GH_PROMPT_DISABLED=1
+gh pr create --title "x" --body "y"
+```
+
+:::
 
 ### 常用环境变量
 

@@ -2,17 +2,24 @@
 
 ## Installation & Update
 
-```bash
-# Windows (Winget)
+::: code-group
+
+```powershell [Windows (Winget)]
 winget install --id GitHub.cli
+# update: winget upgrade GitHub.cli
+```
 
-# Windows (Chocolatey)
+```powershell [Windows (Chocolatey)]
 choco install gh
+# update: choco upgrade gh
+```
 
-# macOS (Homebrew)
+```bash [macOS (Homebrew)]
 brew install gh
+# update: brew upgrade gh
+```
 
-# Linux (Debian/Ubuntu)
+```bash [Linux (Debian/Ubuntu)]
 (type -p wget >/dev/null || (sudo apt update && sudo apt-get install wget -y)) \
   && sudo mkdir -p -m 755 /etc/apt/keyrings \
   && wget -qO- https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null \
@@ -20,14 +27,14 @@ brew install gh
   && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
   && sudo apt update \
   && sudo apt install gh -y
+# update: sudo apt update && sudo apt install gh -y
+```
 
-# Update to the latest version (gh has no built-in upgrade command)
-# brew upgrade gh
-# winget upgrade GitHub.cli
-# choco upgrade gh
-# sudo apt update && sudo apt install gh -y
+:::
 
-# Show the version
+gh has no built-in upgrade command; use the install command again to update. Show the version with:
+
+```bash
 gh --version
 ```
 
@@ -36,9 +43,6 @@ gh --version
 ```bash
 # Interactive login (choose GitHub.com / Enterprise, HTTPS or SSH, browser or token auth)
 gh auth login
-
-# Log in directly with a token (via pipe)
-echo "$GITHUB_TOKEN" | gh auth login --with-token
 
 # Show current login status and account
 gh auth status
@@ -62,3 +66,21 @@ gh auth login --hostname github.example.com
 # Configure git to use gh as the credential helper (usually set up on login)
 gh auth setup-git
 ```
+
+Log in non-interactively with a token from an environment variable. Shell syntax differs by platform:
+
+::: code-group
+
+```bash [macOS / Linux]
+echo "$GITHUB_TOKEN" | gh auth login --with-token
+```
+
+```powershell [Windows PowerShell]
+$env:GITHUB_TOKEN | gh auth login --with-token
+```
+
+```bat [Windows CMD]
+echo %GITHUB_TOKEN% | gh auth login --with-token
+```
+
+:::
