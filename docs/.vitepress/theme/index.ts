@@ -34,7 +34,8 @@ export default {
     if (typeof window === 'undefined') {
       return
     }
-    const base = siteData.base
+    // VitePress passes siteData as a Ref; .base lives on .value.
+    const base = siteData.value.base || import.meta.env.BASE_URL
 
     function init() {
       const path = location.pathname
