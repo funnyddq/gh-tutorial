@@ -1,5 +1,24 @@
 # API 调用
 
+## 典型流程：用 API 查询与创建
+
+读取单个字段、翻页列出 Issue，再创建一条 Issue——全部复用当前登录凭据。
+
+```bash
+# 读取仓库的 star 数
+gh api repos/cli/cli --jq '.stargazers_count'
+
+# 翻页列出所有 Issue 标题
+gh api --paginate "repos/cli/cli/issues?state=all" --jq '.[].title'
+
+# 通过 REST 创建 Issue，再用 GraphQL 确认身份
+gh api repos/cli/cli/issues --method POST \
+  -f title="Bug：登录失败" -f body="复现步骤……"
+gh api graphql -f query='{ viewer { login } }'
+```
+
+## 命令速查
+
 ```bash
 # 直接调用 GitHub REST API
 gh api repos/cli/cli

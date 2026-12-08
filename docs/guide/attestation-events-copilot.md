@@ -1,5 +1,16 @@
 # Attestation, Events & Copilot
 
+## Typical workflow: verify a downloaded artifact
+
+```bash
+# Confirm a build came from the expected repository and was not tampered with
+gh attestation verify ./dist/app.tar.gz --repo your-user/my-app
+
+# Ask Copilot to summarize recent work (use -- so gh does not intercept flags)
+gh copilot -p "Summarize this week's commits" --allow-tool 'shell(git)'
+gh copilot -- --help
+```
+
 ## Attestation
 
 Download and verify the provenance attestation of build artifacts. Alias `gh at`.

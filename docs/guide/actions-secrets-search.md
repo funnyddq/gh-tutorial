@@ -1,5 +1,28 @@
 # Actions, Secrets & Search
 
+## Typical workflow: debug a failed deployment
+
+A push to `main` broke CI. You find the failed run, read only the failed logs, rerun those jobs, and confirm the fix.
+
+```bash
+# Find the failing run
+gh run list --branch main --status failure --limit 10
+
+# Read only the logs of failed jobs
+gh run view 48066893315 --log-failed
+
+# Rerun just the failed jobs, then watch
+gh run rerun 48066893315 --failed
+gh run watch 48066893315
+```
+
+Need a credential in the workflow? Store it as a secret, never in the YAML:
+
+```bash
+gh secret set DEPLOY_TOKEN --body "token-value"
+gh run view 48066893315 --log-failed   # verify the run can read it
+```
+
 ## GitHub Actions
 
 ### Workflow Runs (run)
@@ -109,8 +132,10 @@ gh variable delete MY_VAR
 
 ## Search
 
+Find repositories, issues, PRs, code and commits from the terminal:
+
 ```bash
-# Search repositories
+# Search repositories: Python projects with more than 1000 stars
 gh search repos "language:python stars:>1000"
 gh search repos "topic:cli"
 
@@ -122,10 +147,8 @@ gh search issues "label:bug repo:cli/cli"
 gh search prs "fix"
 gh search prs "is:open author:octocat"
 
-# Search code
+# Search code / commits
 gh search code "class Foo"
-
-# Search commits
 gh search commits "fix typo"
 
 # Limit the count and format output

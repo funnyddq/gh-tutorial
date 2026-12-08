@@ -1,5 +1,19 @@
 # 仓库管理
 
+## 典型流程：发布一个本地目录
+
+你有一个已完成首次提交的目录，想把它发布到自己的 GitHub 账户下。
+
+```bash
+cd ~/projects/my-app
+gh repo create my-app --private --source=. --remote=origin --push
+gh repo view --web           # 确认发布结果
+```
+
+`--source=.` 使用当前目录，`--remote=origin` 配置远程，`--push` 推送首次提交。公开仓库把 `--private` 换成 `--public`。
+
+## 命令速查
+
 ```bash
 # 克隆仓库（只需 owner/repo，自动补全 URL）
 gh repo clone cli/cli

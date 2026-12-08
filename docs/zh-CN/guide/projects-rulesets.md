@@ -1,5 +1,19 @@
 # Projects 与规则集
 
+## 典型流程：把 Issue 加到项目看板
+
+```bash
+# Projects 需要额外的 project scope
+gh auth refresh -s project
+
+# 创建看板，并加入一条已有 Issue
+gh project create --owner my-org --title "Q1 路线图"
+gh project item-add 1 --owner my-org --url https://github.com/your-user/my-app/issues/42
+
+# 推送前检查分支受哪些规则约束
+gh ruleset check main --repo your-user/my-app
+```
+
 ## Projects 管理
 
 管理 GitHub Projects（项目看板）。使用前需要 `project` 权限 scope：

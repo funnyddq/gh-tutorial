@@ -1,5 +1,21 @@
 # Organizations, Labels & Discussions
 
+## Typical workflow: standardize labels in a new repository
+
+```bash
+# See which organizations you belong to
+gh org list
+
+# Copy the label scheme from a well-labeled repository
+gh label clone cli/cli --force
+
+# Add a project-specific label
+gh label create "good first issue" --color "7057ff" --description "Good for newcomers"
+
+# Announce it in Discussions
+gh discussion create --category "Announcements" --title "Contributing guide updated" --body "See CONTRIBUTING.md"
+```
+
 ## Organization Management
 
 ```bash

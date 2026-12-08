@@ -1,5 +1,21 @@
 # Release 与 Gist 管理
 
+## 典型流程：用构建产物发布版本
+
+```bash
+# 打标签并推送
+git tag v1.0.0 && git push origin v1.0.0
+
+# 自动生成说明并附上构建产物
+gh release create v1.0.0 --generate-notes ./dist/*.tar.gz
+
+# 确认发布结果
+gh release view v1.0.0 --web
+
+# 把一段排查日志作为 gist 分享
+gh gist create debug.log --desc "登录失败日志"
+```
+
 ## Release 管理
 
 ```bash

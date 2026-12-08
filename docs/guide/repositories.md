@@ -1,5 +1,19 @@
 # Repository Management
 
+## Typical workflow: publish a local folder
+
+You have a folder with a first commit and want it on GitHub under your account.
+
+```bash
+cd ~/projects/my-app
+gh repo create my-app --private --source=. --remote=origin --push
+gh repo view --web           # confirm what was published
+```
+
+`--source=.` uses the current folder, `--remote=origin` wires up the remote, and `--push` publishes the first commit. Use `--public` for a public repository.
+
+## Command reference
+
 ```bash
 # Clone a repository (just owner/repo; the URL is completed automatically)
 gh repo clone cli/cli

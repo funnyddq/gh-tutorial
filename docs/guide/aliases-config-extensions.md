@@ -1,5 +1,22 @@
 # Aliases, Config & Extensions
 
+## Typical workflow: customize your daily setup
+
+```bash
+# Clone over SSH, use VS Code as the editor
+gh config set git_protocol ssh
+gh config set editor "code --wait"
+
+# Shortcuts for commands you run constantly
+gh alias set co 'pr checkout'
+gh alias set bugs 'issue list --label bug'
+gh co 321          # same as: gh pr checkout 321
+
+# Add a dashboard extension and update everything later
+gh extension install dlvhdr/gh-dash
+gh extension upgrade --all
+```
+
 ## Aliases
 
 ```bash

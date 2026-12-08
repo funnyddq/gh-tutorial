@@ -1,5 +1,23 @@
 # SSH/GPG Keys, Status & Codespaces
 
+## Typical workflow: from a new laptop to a cloud dev environment
+
+```bash
+# Register your SSH key so git over SSH works
+gh ssh-key add ~/.ssh/id_ed25519.pub --title "My laptop"
+
+# See everything waiting for you across repositories
+gh status
+
+# Spin up a codespace and open it in VS Code
+gh codespace create --repo cli/cli --branch trunk
+gh codespace code
+
+# Forward a local dev server and stop the codespace when done
+gh codespace ports forward 3000:3000
+gh codespace stop
+```
+
 ## SSH & GPG Keys
 
 ```bash

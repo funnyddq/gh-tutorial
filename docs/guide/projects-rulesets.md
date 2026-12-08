@@ -1,5 +1,19 @@
 # Projects & Rule Sets
 
+## Typical workflow: track an issue on a project board
+
+```bash
+# Projects need the additional "project" scope
+gh auth refresh -s project
+
+# Create a board and add an existing issue to it
+gh project create --owner my-org --title "Q1 Roadmap"
+gh project item-add 1 --owner my-org --url https://github.com/your-user/my-app/issues/42
+
+# Check which branch rules apply before pushing
+gh ruleset check main --repo your-user/my-app
+```
+
 ## Project Management
 
 Manage GitHub Projects. The `project` permission scope is required:

@@ -1,5 +1,16 @@
 # 产物证明、事件与 Copilot
 
+## 典型流程：验证下载产物
+
+```bash
+# 确认构建产物来自预期仓库且未被篡改
+gh attestation verify ./dist/app.tar.gz --repo your-user/my-app
+
+# 让 Copilot 总结近期工作（用 -- 避免 gh 拦截参数）
+gh copilot -p "总结本周的提交" --allow-tool 'shell(git)'
+gh copilot -- --help
+```
+
 ## 产物证明
 
 下载并验证构建产物的 provenance 证明。别名 `gh at`。

@@ -1,5 +1,21 @@
 # Releases & Gists
 
+## Typical workflow: publish a release from build artifacts
+
+```bash
+# Tag the commit and push it
+git tag v1.0.0 && git push origin v1.0.0
+
+# Create a release with generated notes and attach the build outputs
+gh release create v1.0.0 --generate-notes ./dist/*.tar.gz
+
+# Verify what was published
+gh release view v1.0.0 --web
+
+# Share a short diagnostic snippet as a gist
+gh gist create debug.log --desc "Login failure log"
+```
+
 ## Release Management
 
 ```bash

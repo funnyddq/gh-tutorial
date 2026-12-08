@@ -1,5 +1,22 @@
 # 别名、配置与扩展
 
+## 典型流程：定制日常使用方式
+
+```bash
+# 用 SSH 克隆，VS Code 作为编辑器
+gh config set git_protocol ssh
+gh config set editor "code --wait"
+
+# 给高频命令起短别名
+gh alias set co 'pr checkout'
+gh alias set bugs 'issue list --label bug'
+gh co 321          # 等同于 gh pr checkout 321
+
+# 装一个仪表盘扩展，之后统一升级
+gh extension install dlvhdr/gh-dash
+gh extension upgrade --all
+```
+
 ## 别名（alias）
 
 ```bash

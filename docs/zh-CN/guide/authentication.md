@@ -1,5 +1,19 @@
 # 认证与令牌
 
+## 典型流程：先登录，再给脚本配置凭据
+
+```bash
+# 日常终端使用：浏览器交互式登录
+gh auth login
+gh auth status
+
+# 脚本使用限定范围的令牌（不同平台写法不同）
+gh auth login --with-token < token.txt     # macOS / Linux
+export GH_TOKEN="$(cat token.txt)"
+```
+
+## 浏览器登录生成的是什么
+
 `gh auth login` 不会生成 SSH Key，也不会索要 GitHub 用户密码。浏览器登录流程签发的是一个 **GitHub OAuth App 访问令牌**，由 `gh` 保存在本机并代表你使用。
 
 本页说明这个令牌到底是什么、它与个人访问令牌有何区别、scope 意味着什么，以及凭据保存在哪里。

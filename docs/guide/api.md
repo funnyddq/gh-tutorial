@@ -1,5 +1,24 @@
 # API Calls
 
+## Typical workflow: query and post with the API
+
+Read a value, page through a list, then create an issue — all authenticated with your current login.
+
+```bash
+# Read a single field from a repository
+gh api repos/cli/cli --jq '.stargazers_count'
+
+# Page through every issue title
+gh api --paginate "repos/cli/cli/issues?state=all" --jq '.[].title'
+
+# Create an issue via REST, then confirm with GraphQL
+gh api repos/cli/cli/issues --method POST \
+  -f title="Bug: login fails" -f body="Steps to reproduce..."
+gh api graphql -f query='{ viewer { login } }'
+```
+
+## Command reference
+
 ```bash
 # Call the GitHub REST API directly
 gh api repos/cli/cli

@@ -1,5 +1,19 @@
 # Authentication & Tokens
 
+## Typical workflow: log in, then authenticate a script
+
+```bash
+# Interactive browser login for daily terminal use
+gh auth login
+gh auth status
+
+# Scripts use a scoped token through GH_TOKEN (shell syntax differs by platform)
+gh auth login --with-token < token.txt     # macOS / Linux
+export GH_TOKEN="$(cat token.txt)"
+```
+
+## What the browser flow creates
+
 `gh auth login` does not create an SSH key, and it does not ask for your GitHub password. The browser flow issues a **GitHub OAuth App access token** that `gh` stores locally and uses on your behalf.
 
 This page explains what that token is, how it differs from personal access tokens, what scopes mean, and where the credential is stored.

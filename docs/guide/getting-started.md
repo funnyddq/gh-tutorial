@@ -1,6 +1,10 @@
 # Getting Started
 
-## Installation
+This guide follows seven everyday scenarios end to end — from an empty folder to a merged pull request with CI. Each scenario links to the command pages where you can dig deeper. Together they cover most of what people do with `gh`.
+
+## Before you start
+
+### Installation
 
 ::: code-group
 
@@ -45,7 +49,7 @@ brew install gh
 
 :::
 
-## Update
+### Update
 
 gh has no built-in upgrade command; update it through your package manager:
 
@@ -82,81 +86,227 @@ brew upgrade gh
 
 :::
 
-Show the version with:
+Show the version with `gh --version`.
+
+### Login
 
 ```bash
-gh --version
+gh auth login          # browser flow; stores the token in the system credential store
+gh auth status         # confirm the active account
 ```
 
-## Login & Authentication
-
-```bash
-# Interactive login (choose GitHub.com / Enterprise, HTTPS or SSH, browser or token auth)
-gh auth login
-
-# Show current login status and account
-gh auth status
-
-# Refresh credentials
-gh auth refresh
-
-# Switch the currently active GitHub account
-gh auth switch
-
-# Print the auth token gh uses for a host/account
-gh auth token
-gh auth token --hostname github.com --user monalisa
-
-# Log out
-gh auth logout
-
-# Log in to GitHub Enterprise Server
-gh auth login --hostname github.example.com
-
-# Configure git to use gh as the credential helper (usually set up on login)
-gh auth setup-git
-```
-
-Log in non-interactively with a token from an environment variable. Shell syntax differs by platform:
+For scripts and CI, use a token from an environment variable instead of an interactive login. Shell syntax differs by platform:
 
 ::: code-group
 
 ```bash [macOS / Linux]
-echo "$GITHUB_TOKEN" | gh auth login --with-token
+gh auth login --with-token < token.txt
+export GH_TOKEN="$(cat token.txt)"
 ```
 
 ```powershell [Windows PowerShell]
-$env:GITHUB_TOKEN | gh auth login --with-token
+$env:GH_TOKEN = Get-Content token.txt
+gh auth login --with-token
 ```
 
 ```bat [Windows CMD]
-echo %GITHUB_TOKEN% | gh auth login --with-token
+set /p GH_TOKEN=<token.txt
+gh auth login --with-token
 ```
 
 :::
 
-## Authentication & Permissions
+For token types, scopes, expiration and storage, see [Authentication & Tokens](/guide/authentication).
 
-These terms are related but describe different things:
+## 1. Create a project from scratch
 
-| Concept | What it is | What controls access | Where you meet it in `gh` |
-|---------|-----------|----------------------|---------------------------|
-| GitHub CLI login | A session `gh` creates for a host | The active account and where its credential is stored | `gh auth login`, `gh auth status`, `gh auth switch`, `gh auth logout` |
-| Classic PAT | A legacy personal access token with broad reach | Scopes such as `repo`, `read:org`, `gist`; applies to every repository you can access | `gh auth login --with-token` needs at least `repo`, `read:org`, `gist` |
-| Fine-grained PAT | A token tied to one owner and selected repositories | Fine-grained permissions such as `contents: read` or `issues: write` | Prefer `GH_TOKEN`; `--with-token` can behave confusingly because the token is scoped to specific resources |
-| OAuth scopes | Permission labels requested during OAuth authorization | What the issued OAuth token is allowed to do | `gh auth login -s <scope>` requests additional scopes for the browser flow |
+Start with an empty folder and end with a repository on GitHub containing your first commit.
 
-Common sources of confusion:
+```bash
+mkdir my-app && cd my-app
+git init
+echo "# My App" > README.md
+git add README.md && git commit -m "chore: initial commit"
 
-- `gh auth login` normally runs a browser-based OAuth flow and stores the resulting token in the system credential store (falling back to a plain-text file). It does **not** create a PAT.
-- A token is a credential; scopes (classic PATs) or permissions (fine-grained PATs) define what that credential can do.
-- For scripts and CI, prefer environment variables: `GH_TOKEN` / `GITHUB_TOKEN` for github.com, `GH_ENTERPRISE_TOKEN` for GitHub Enterprise Server. In GitHub Actions, pass the built-in `github.token` as `GH_TOKEN`.
-- GitHub recommends fine-grained PATs over classic PATs whenever possible. Use a classic PAT only when a fine-grained one cannot reach the resource you need.
+gh repo create my-app --public --source=. --remote=origin --push
+```
 
-For token prefixes, the device authorization flow, scope details, expiration, credential storage, and SSH vs HTTPS, see [Authentication & Tokens](/guide/authentication).
+`--source=.` uses the current folder, `--remote=origin` wires up the remote, and `--push` publishes the first commit in one step. Use `--private` for a private repository.
 
-::: tip Further reading
-- `gh auth login` manual: <https://cli.github.com/manual/gh_auth_login>
-- Managing personal access tokens: <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens>
-- OAuth scopes: <https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps>
+To start from a template instead:
+
+```bash
+gh repo create my-app --template cli/cli --public --clone
+```
+
+More commands (view, list, rename, sync, delete): [Repository Management](/guide/repositories).
+
+## 2. Create a token
+
+For scripts and CI you need a credential that can be revoked and scoped. The recommended choice is a **fine-grained personal access token**:
+
+1. Open <https://github.com/settings/personal-access-tokens/new>.
+2. Pick a resource owner and only the repositories the token needs.
+3. Grant the minimum permissions, e.g. `Contents: read`, `Issues: write`.
+4. Copy the value once — GitHub will not show it again.
+
+Use it through an environment variable rather than storing it in a file in your repository:
+
+::: code-group
+
+```bash [macOS / Linux]
+export GH_TOKEN="github_pat_xxx"
+gh repo list
+```
+
+```powershell [Windows PowerShell]
+$env:GH_TOKEN = "github_pat_xxx"
+gh repo list
+```
+
+```bat [Windows CMD]
+set GH_TOKEN=github_pat_xxx
+gh repo list
+```
+
 :::
+
+`gh` reads `GH_TOKEN` automatically. Classic PATs (`ghp_`) work too, but carry broader scopes; browser login produces an OAuth token (`gho_`). See [Authentication & Tokens](/guide/authentication) for the differences.
+
+## 3. Push a local project to GitHub
+
+You already have a folder with code and want to publish it.
+
+```bash
+cd ~/projects/my-app
+gh repo create my-app --private --source=. --remote=origin --push
+```
+
+If the repository already exists on GitHub, skip `repo create` and just push:
+
+```bash
+git remote add origin https://github.com/your-user/my-app.git
+git push -u origin main
+```
+
+To clone an existing project instead, see scenario 7.
+
+## 4. Work with issues
+
+Triage incoming reports, claim one, and link the branch you use to fix it.
+
+```bash
+gh issue list --label bug --limit 20
+gh issue view 42 --comments
+gh issue comment 42 --body "Reproduced on v1.2 — I'll take this."
+gh issue develop 42 --name fix-login --base main
+```
+
+`gh issue develop` creates a branch linked to the issue, so the eventual PR closes it automatically. When the fix is merged, close it explicitly if needed:
+
+```bash
+gh issue close 42 --comment "Fixed in #321"
+```
+
+More commands (edit, transfer, lock, artifacts): [Issue Management](/guide/issues).
+
+## 5. Open and review a pull request
+
+Push your branch, open a PR, and review someone else's.
+
+```bash
+git push -u origin fix-login
+gh pr create --fill --reviewer your-teammate --assignee @me
+```
+
+`--fill` reuses the commit message and body. For a draft PR:
+
+```bash
+gh pr create --draft --title "Fix login" --body "Closes #42"
+```
+
+Reviewing an incoming PR:
+
+```bash
+gh pr list --search "is:open review-requested:@me"
+gh pr checkout 321
+gh pr diff 321
+gh pr review 321 --approve --body "LGTM"
+gh pr merge 321 --squash --delete-branch
+```
+
+Check CI before merging with `gh pr checks 321 --watch`. More commands: [Pull Request Management](/guide/pull-requests).
+
+## 6. Set up CI/CD
+
+Add a workflow file to `.github/workflows/ci.yml`, then drive it from the terminal.
+
+```bash
+gh workflow list
+gh workflow run ci.yml -f environment=staging
+gh run list --workflow ci.yml
+gh run view <run-id> --log-failed
+gh run rerun <run-id> --failed
+gh run watch <run-id>
+```
+
+Store credentials the workflow needs as secrets — never in the YAML:
+
+::: code-group
+
+```bash [macOS / Linux]
+echo "ci-secret-value" | gh secret set DEPLOY_TOKEN
+```
+
+```powershell [Windows PowerShell]
+"ci-secret-value" | gh secret set DEPLOY_TOKEN
+```
+
+```bat [Windows CMD]
+echo ci-secret-value | gh secret set DEPLOY_TOKEN
+```
+
+:::
+
+When CI is green, cut a release from the built artifacts:
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+gh release create v1.0.0 --generate-notes ./dist/*.tar.gz
+```
+
+More commands (cache, variables, search): [Actions, Secrets & Search](/guide/actions-secrets-search) and [Releases & Gists](/guide/releases-gists).
+
+## 7. Clone or fork someone else's project
+
+To just use a project:
+
+```bash
+gh repo clone cli/cli
+cd cli
+```
+
+To contribute back, fork it and add the original as `upstream`:
+
+```bash
+gh repo fork cli/cli --clone --remote
+cd cli
+git remote -v    # origin = your fork, upstream = cli/cli
+
+git fetch upstream
+git switch -c fix-some-bug upstream/trunk
+# ...edit, commit...
+git push -u origin fix-some-bug
+gh pr create --repo cli/cli --base trunk --head your-user:fix-some-bug
+```
+
+The full explanation is in [Forking and upstream remotes](/guide/repositories#forking-and-upstream-remotes).
+
+## Where to go next
+
+- [Authentication & Tokens](/guide/authentication) — token types, scopes, expiration, credential storage
+- [Repository Management](/guide/repositories) — clone, create, fork, sync, settings
+- [Issue Management](/guide/issues) — create, triage, develop, artifacts
+- [Pull Request Management](/guide/pull-requests) — create, review, merge, checks
+- [Actions, Secrets & Search](/guide/actions-secrets-search) — runs, workflows, secrets, search
+- [Reference](/guide/reference) — output formatting, aliases, environment variables

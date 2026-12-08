@@ -1,5 +1,20 @@
 # 参考
 
+## 典型流程：给脚本准备结构化输出
+
+```bash
+# 用 jq 提取字段（无需本地安装 jq）
+gh pr list --json number,title --jq '.[] | "\(.number): \(.title)"'
+
+# 用 Go 模板渲染表格
+gh pr list --json number,title,headRefName --template \
+  '{{range .}}{{tablerow (printf "#%v" .number) .title .headRefName}}{{end}}'
+
+# 自动化场景中禁用交互提示
+export GH_PROMPT_DISABLED=1
+gh pr create --title "自动生成 PR" --body "由 CI 创建"
+```
+
 ## 其他命令
 
 生成 shell 补全脚本（命令因 shell 而异）：

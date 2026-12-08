@@ -1,5 +1,21 @@
 # 组织、标签与 Discussion 管理
 
+## 典型流程：在新仓库里统一标签
+
+```bash
+# 查看你所属的组织
+gh org list
+
+# 从标签规范的仓库复制一套过来
+gh label clone cli/cli --force
+
+# 添加项目专用标签
+gh label create "good first issue" --color "7057ff" --description "适合新人"
+
+# 在 Discussion 里发布公告
+gh discussion create --category "公告" --title "贡献指南已更新" --body "详见 CONTRIBUTING.md"
+```
+
 ## 组织管理
 
 ```bash

@@ -1,5 +1,23 @@
 # SSH/GPG 密钥、状态与 Codespaces
 
+## 典型流程：从新电脑到云端开发环境
+
+```bash
+# 注册 SSH Key，让基于 SSH 的 git 操作可用
+gh ssh-key add ~/.ssh/id_ed25519.pub --title "我的笔记本"
+
+# 查看各仓库里与你相关的事项
+gh status
+
+# 创建 codespace 并在 VS Code 中打开
+gh codespace create --repo cli/cli --branch trunk
+gh codespace code
+
+# 转发本地开发端口，用完停止
+gh codespace ports forward 3000:3000
+gh codespace stop
+```
+
 ## SSH 与 GPG 密钥
 
 ```bash
