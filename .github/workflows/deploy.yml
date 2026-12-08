@@ -34,7 +34,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: docs/.vitepress/cache
-          key: ${{ runner.os }}-vitepress-${{ hashFiles('docs/**', 'package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', 'bun.lock','bun.lockb') }}
+          key: ${{ runner.os }}-vitepress-${{ hashFiles('docs/**', 'package-lock.json') }}
           restore-keys: |
             ${{ runner.os }}-vitepress-
       - name: Setup Pages
