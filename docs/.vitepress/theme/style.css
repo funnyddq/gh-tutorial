@@ -1,0 +1,4 @@
+/* Keep the version/build footer visible on guide pages too. */
+.VPFooter.has-sidebar {
+  display: block !important;
+}

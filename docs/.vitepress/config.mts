@@ -1,6 +1,29 @@
 import { defineConfig } from 'vitepress'
+import { readFileSync } from 'node:fs'
+import { execSync } from 'node:child_process'
+import { resolve } from 'node:path'
 
 const base = '/gh-tutorial/'
+const repo = 'https://github.com/funnyddq/gh-tutorial'
+
+const { version } = JSON.parse(readFileSync(resolve(process.cwd(), 'package.json'), 'utf-8')) as {
+  version: string
+}
+const runNo = process.env.GITHUB_RUN_NUMBER || 'local'
+let sha = process.env.GITHUB_SHA || ''
+if (!sha) {
+  try {
+    sha = execSync('git rev-parse HEAD', { stdio: 'pipe' }).toString().trim()
+  } catch {
+    sha = ''
+  }
+}
+const shortSha = sha.slice(0, 7) || 'dev'
+const buildTag =
+  runNo === 'local'
+    ? `build local (${shortSha})`
+    : `build <a href="${repo}/commit/${sha}" target="_blank" rel="noopener">${runNo} (${shortSha})</a>`
+const footer = { copyright: `© ${new Date().getFullYear()} funnyddq · v${version} · ${buildTag}` }
 
 export default defineConfig({
   title: 'gh-tutorial',
@@ -13,6 +36,7 @@ export default defineConfig({
       lang: 'en-US',
       link: '/',
       themeConfig: {
+        footer,
         nav: [
           { text: 'Home', link: '/' },
           { text: 'Guide', link: '/guide/getting-started' }
@@ -49,6 +73,7 @@ export default defineConfig({
       lang: 'zh-CN',
       link: '/zh-CN/',
       themeConfig: {
+        footer,
         nav: [
           { text: '首页', link: '/zh-CN/' },
           { text: '指南', link: '/zh-CN/guide/getting-started' }
