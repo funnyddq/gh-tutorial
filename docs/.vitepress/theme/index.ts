@@ -23,10 +23,6 @@ function toEn(path: string, base: string): string {
   return base + path.slice(zh.length)
 }
 
-function isRoot(path: string, base: string): boolean {
-  return path === base || path === base + 'index.html'
-}
-
 function targetFor(locale: 'zh-CN' | 'en', path: string, base: string): string {
   return locale === 'zh-CN' ? toZh(path, base) : toEn(path, base)
 }
@@ -52,17 +48,14 @@ export default {
         return
       }
 
-      if (isRoot(path, base)) {
-        if (/^zh/i.test(navigator.language || '')) {
-          localStorage.setItem(KEY, 'zh-CN')
-          location.replace(zhPrefix(base))
-          return
-        }
-        localStorage.setItem(KEY, 'en')
-        return
+      // No saved choice: follow the browser language on any entry page.
+      const preferred: 'zh-CN' | 'en' = /^zh/i.test(navigator.language || '')
+        ? 'zh-CN'
+        : 'en'
+      localStorage.setItem(KEY, preferred)
+      if (locale !== preferred) {
+        location.replace(targetFor(preferred, path, base))
       }
-
-      localStorage.setItem(KEY, locale)
     }
 
     init()
