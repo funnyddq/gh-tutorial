@@ -4,6 +4,8 @@ node_modules/
 temp/
 tmp/
 
+.workbuddy/
+
 docs/.vitepress/dist/
 docs/.vitepress/cache/
 

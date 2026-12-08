@@ -62,11 +62,43 @@ export default {
 
     init()
 
+    // Marker comments inside code blocks become styled groove dividers.
+    function markGrooveDividers() {
+      document.querySelectorAll('pre.shiki code .line').forEach((line) => {
+        if (line.textContent?.includes('═══')) {
+          line.classList.add('code-groove')
+        }
+      })
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', markGrooveDividers, { once: true })
+    } else {
+      markGrooveDividers()
+    }
+
     // The language switcher navigates client-side, so this hook (fired after
     // every route change) is what keeps the stored preference in sync.
     router.onAfterRouteChange = () => {
       localStorage.setItem(KEY, localeOf(location.pathname, base))
+      markGrooveDividers()
     }
+
+    // VitePress marks the first code-group tab as checked on load, so CSS
+    // cannot tell "initial" from "user picked". Mark the box only when the
+    // user actually changes a tab; the selected panel then gains contrast.
+    // Delegated on document so it survives client-side route changes.
+    document.addEventListener('change', (event) => {
+      const input = event.target as HTMLInputElement | null
+      if (!input || input.type !== 'radio') return
+      const group = input.closest('.vp-code-group')
+      if (!group) return
+      // Only the most recently clicked group keeps the "picked" look.
+      document.querySelectorAll('.vp-code-group.tab-picked').forEach((el) => {
+        if (el !== group) el.classList.remove('tab-picked')
+      })
+      group.classList.add('tab-picked')
+    })
 
     // Follow language changes made in another tab or window.
     window.addEventListener('storage', (event) => {

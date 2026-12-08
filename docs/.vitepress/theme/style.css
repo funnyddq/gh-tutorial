@@ -2,3 +2,370 @@
 .VPFooter.has-sidebar {
   display: block !important;
 }
+
+/* ------------------------------------------------------------------ *
+ * Terminal-style code windows — applied to every code block site-wide.
+ * Code groups get a tab-bar title; standalone blocks get the same frame.
+ * ------------------------------------------------------------------ */
+
+/* Outer frame: code groups + standalone code blocks.
+   Panels inside a code group are excluded — the group itself is the frame. */
+.vp-doc .vp-code-group,
+.vp-doc div[class*='language-']:not(.vp-code-group div[class*='language-']) {
+  position: relative;
+  margin: 20px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background-color: var(--vp-code-block-bg);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.22), 0 2px 6px -2px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: box-shadow 0.25s ease;
+}
+
+/* Hover and picked tabs share the same raised-frame feedback. */
+.vp-doc .vp-code-group:hover,
+.vp-doc .vp-code-group.tab-picked,
+.vp-doc div[class*='language-']:not(.vp-code-group div[class*='language-']):hover {
+  box-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.32), 0 4px 10px -3px rgba(0, 0, 0, 0.12);
+}
+
+/* The code-group tab strip doubles as the window title bar. */
+.vp-doc .vp-code-group .tabs {
+  margin: 0;
+  border-radius: 0;
+  padding: 0 8px;
+  background-color: var(--vp-code-tab-bg);
+  box-shadow: inset 0 -1px var(--vp-c-divider);
+}
+
+.vp-doc .vp-code-group .tabs label {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.vp-doc .vp-code-group input:checked + label {
+  color: var(--vp-c-text-1);
+}
+
+/* Active tab gets a green terminal accent. */
+.vp-doc .vp-code-group input:checked + label::after {
+  height: 2px;
+  background-color: #27c93f;
+}
+
+/* Hide the auto-generated language badge (bash / powershell / ...). */
+.vp-doc div[class*='language-'] > .lang {
+  display: none;
+}
+
+/* Panels inside a code group: no margin or radius — the group is the frame. */
+.vp-doc .vp-code-group div[class*='language-'] {
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Snappy feedback instead of VitePress' default .5s background transition. */
+.vp-doc div[class*='language-'].vp-adaptive-theme {
+  transition: background-color 0.12s ease;
+  background-color: var(--vp-code-block-bg);
+}
+
+/* Hover over a block (or click a tab) → gently deepen the visible panel. */
+.vp-doc .vp-code-group:hover div[class*='language-'].active,
+.vp-doc .vp-code-group.tab-picked div[class*='language-'].active,
+.vp-doc div[class*='language-']:not(.vp-code-group div[class*='language-']):hover {
+  background-color: var(--vp-code-block-bg);
+  background-color: color-mix(in srgb, var(--vp-code-block-bg) 90%, #000);
+}
+
+/* Dark theme: reversed — the visible panel becomes slightly lighter. */
+html.dark .vp-doc .vp-code-group:hover div[class*='language-'].active,
+html.dark .vp-doc .vp-code-group.tab-picked div[class*='language-'].active,
+html.dark .vp-doc div[class*='language-']:not(.vp-code-group div[class*='language-']):hover {
+  background-color: var(--vp-code-block-bg);
+  background-color: color-mix(in srgb, var(--vp-code-block-bg) 90%, #fff);
+}
+
+.vp-doc div[class*='language-'] pre {
+  margin: 0;
+  padding: 16px 20px 18px;
+}
+
+/* Copy button stays subtle until hover. */
+.vp-doc div[class*='language-'] .copy {
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+}
+
+.vp-doc .vp-code-group:hover .copy,
+.vp-doc .vp-code-group.tab-picked .copy,
+.vp-doc div[class*='language-']:not(.vp-code-group div[class*='language-']):hover .copy {
+  opacity: 1;
+}
+
+/* Hidden marker comment rendered as a recessed, shadowed groove divider. */
+.vp-doc pre.shiki .line.code-groove {
+  position: relative;
+  display: block;
+  height: 8px;
+  margin: 2px 0;
+}
+
+.vp-doc pre.shiki .line.code-groove > span {
+  display: none;
+}
+
+/* Match the plain full-width divider VitePress draws above h2 sections. */
+.vp-doc pre.shiki .line.code-groove::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: var(--vp-c-divider);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-doc .vp-code-group,
+  .vp-doc div[class*='language-'],
+  .vp-doc div[class*='language-'] .copy {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Cyber accent layer — keeps VitePress layout, adds color and depth.
+ * ------------------------------------------------------------------ */
+
+:root {
+  --tech-cyan: #06b6d4;
+  --tech-violet: #7c3aed;
+  --vp-c-brand-1: #2563eb;
+  --vp-c-brand-2: #7c3aed;
+  --vp-c-brand-3: #06b6d4;
+  --vp-c-brand-soft: rgba(124, 58, 237, 0.1);
+}
+
+html.dark {
+  --tech-cyan: #22d3ee;
+  --tech-violet: #a78bfa;
+  --vp-c-brand-1: #67e8f9;
+  --vp-c-brand-2: #a78bfa;
+  --vp-c-brand-3: #22d3ee;
+  --vp-c-brand-soft: rgba(34, 211, 238, 0.14);
+}
+
+/* Hero: faint circuit grid plus two soft accent glows. */
+.VPHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 70% at 10% -15%, rgba(6, 182, 212, 0.16), transparent 70%),
+    radial-gradient(50% 65% at 88% 0%, rgba(124, 58, 237, 0.14), transparent 72%);
+}
+
+html.dark .VPHero {
+  background:
+    radial-gradient(55% 70% at 10% -15%, rgba(34, 211, 238, 0.1), transparent 70%),
+    radial-gradient(50% 65% at 88% 0%, rgba(167, 139, 250, 0.1), transparent 72%);
+}
+
+.VPHero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.1) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+}
+
+.VPHero .name {
+  width: fit-content;
+  background-image: linear-gradient(100deg, #06b6d4 0%, #4f46e5 48%, #9333ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+html.dark .VPHero .name {
+  background-image: linear-gradient(100deg, #67e8f9 0%, #a78bfa 55%, #f0abfc 100%);
+}
+
+.VPHero .VPButton.brand {
+  border-color: transparent;
+  background-image: linear-gradient(100deg, var(--vp-c-brand-1), var(--vp-c-brand-2));
+  box-shadow: 0 8px 22px -10px rgba(79, 70, 229, 0.65);
+}
+
+.VPHero .VPButton.brand:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 12px 28px -10px rgba(79, 70, 229, 0.8);
+}
+
+.VPHero .VPButton.alt:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+/* Give the intro block below the feature grid room to breathe. */
+.VPHome > .vp-doc.container {
+  padding-top: 80px;
+}
+
+/* Feature cards: gradient hairline border and a restrained lift on hover. */
+.VPFeature {
+  position: relative;
+  overflow: hidden;
+  border-color: transparent;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.VPFeature::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.55), rgba(124, 58, 237, 0.55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.38;
+  transition: opacity 0.25s ease;
+}
+
+.VPFeature::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--tech-cyan), var(--tech-violet), transparent);
+  opacity: 0.75;
+}
+
+.VPFeature:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -16px rgba(79, 70, 229, 0.5);
+}
+
+.VPFeature:hover::before {
+  opacity: 1;
+}
+
+/* Give the tip block and code tab strip a hint of the same accent. */
+.vp-doc .custom-block.tip {
+  border-left: 3px solid var(--vp-c-brand-1);
+  background-image: linear-gradient(90deg, var(--vp-c-brand-soft), transparent 65%);
+}
+
+.vp-doc .vp-code-group .tabs {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--vp-c-brand-1) 7%, var(--vp-code-tab-bg)),
+    var(--vp-code-tab-bg)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPFeature {
+    transition: none;
+  }
+}
+
+/* Guide pages: carry the same accent language into the reading view. */
+.VPDoc.has-sidebar {
+  position: relative;
+  isolation: isolate;
+}
+
+.VPDoc.has-sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 320px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 80% at 82% 0%, rgba(6, 182, 212, 0.13), transparent 72%),
+    radial-gradient(34% 75% at 12% 0%, rgba(124, 58, 237, 0.11), transparent 75%);
+}
+
+html.dark .VPDoc.has-sidebar::before {
+  background:
+    radial-gradient(38% 80% at 82% 0%, rgba(34, 211, 238, 0.08), transparent 72%),
+    radial-gradient(34% 75% at 12% 0%, rgba(167, 139, 250, 0.08), transparent 75%);
+}
+
+.vp-doc h1 {
+  width: fit-content;
+  background-image: linear-gradient(100deg, #0e7490 0%, #4f46e5 55%, #9333ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+html.dark .vp-doc h1 {
+  background-image: linear-gradient(100deg, #67e8f9 0%, #a78bfa 55%, #f0abfc 100%);
+}
+
+.vp-doc h1::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--tech-cyan), var(--tech-violet));
+}
+
+.vp-doc h2 {
+  padding-left: 14px;
+}
+
+.vp-doc h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 28px;
+  width: 4px;
+  height: 20px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--tech-cyan), var(--tech-violet));
+}
+
+/* One-pixel accent hairline on every terminal window. */
+.vp-doc .vp-code-group::before,
+.vp-doc div[class*='language-']:not(.vp-code-group div[class*='language-'])::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--tech-cyan), var(--tech-violet), transparent);
+  opacity: 0.7;
+}
+
+.VPSidebarItem.is-active > .item > .indicator {
+  background-color: transparent;
+  background-image: linear-gradient(180deg, var(--tech-cyan), var(--tech-violet));
+}
