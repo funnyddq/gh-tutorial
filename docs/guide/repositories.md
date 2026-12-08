@@ -89,3 +89,71 @@ gh repo license view mit
 gh repo read-dir owner/repo path/to/dir
 gh repo read-file owner/repo path/to/file.md
 ```
+
+## Forking and upstream remotes
+
+`gh repo fork cli/cli --remote` forks `cli/cli` (the GitHub CLI source repository) into your account and adds the original repository as an extra remote in your local clone. Here `cli/cli` means owner `cli`, repository `cli`; `--remote` registers that original repository as an upstream remote.
+
+Assume your GitHub username is `your-user`:
+
+```text
+cli/cli            # upstream (the original repository)
+your-user/cli      # your fork
+```
+
+If the current directory is not already a clone of that repository, `gh` will normally offer to clone your fork locally as well. Afterwards `git remote -v` shows both remotes:
+
+```text
+origin    https://github.com/your-user/cli.git (fetch)
+origin    https://github.com/your-user/cli.git (push)
+upstream  https://github.com/cli/cli.git (fetch)
+upstream  https://github.com/cli/cli.git (push)
+```
+
+| Remote | Points to | Purpose |
+|--------|-----------|---------|
+| `origin` | your fork | push your own changes |
+| `upstream` | the original `cli/cli` | fetch updates from the original project |
+
+`--remote` adds the **upstream** remote, not your fork. Your fork is normally already configured as `origin`.
+
+### A typical contribution workflow
+
+Suppose you want to fix a bug in GitHub CLI:
+
+```bash
+# 1. Fetch the latest upstream code
+git fetch upstream
+
+# 2. Create a topic branch from the upstream default branch
+git switch -c fix-some-bug upstream/trunk
+
+# 3. Make changes and commit
+git add .
+git commit -m "fix: resolve some bug"
+
+# 4. Push the branch to your fork
+git push -u origin fix-some-bug
+
+# 5. Open a pull request against the original repository
+gh pr create \
+  --repo cli/cli \
+  --base trunk \
+  --head your-user:fix-some-bug
+```
+
+### `--remote` vs `--clone`
+
+| Flag | Effect |
+|------|--------|
+| `--remote` | add the upstream remote to your local repository |
+| `--clone` | clone the fork into a local directory |
+| `--remote --clone` | clone the fork and add the upstream remote |
+
+```bash
+gh repo fork cli/cli --clone --remote
+```
+
+::: tip Use case
+`gh repo fork cli/cli --remote` is the usual starting point for contributing to someone else's open-source project. `gh` creates the fork and configures both `origin` and `upstream`, so you can develop on your fork while keeping track of the original project.
+:::
