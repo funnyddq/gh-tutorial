@@ -2,7 +2,7 @@
 
 **其他语言版本：** [English](README.md) | **简体中文**
 
-GitHub CLI（`gh`）使用指南，双语文档站点（中文 / English），基于 **gh v2.106.1** 整理。
+GitHub CLI（`gh`）使用指南，帮助读者快速上手 `gh`，基于 **gh v2.106.1** 整理。
 
 在线文档：<https://funnyddq.github.io/gh-tutorial/>
 

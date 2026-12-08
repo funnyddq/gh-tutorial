@@ -2,7 +2,7 @@
 
 **Read this in other languages:** **English** | [简体中文](README.zh-CN.md)
 
-GitHub CLI (`gh`) usage guide — a bilingual docs site (Chinese / English), based on **gh v2.106.1**.
+A quick guide to help readers get up to speed with GitHub CLI (`gh`), based on **gh v2.106.1**.
 
 Online docs: <https://funnyddq.github.io/gh-tutorial/>
 
