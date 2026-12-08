@@ -55,8 +55,6 @@ gh has no built-in upgrade command; update it through your package manager:
 # Winget
 winget upgrade GitHub.cli
 
-# ════════════════════════════════════════════
-
 # Chocolatey
 choco upgrade gh
 ```
@@ -154,6 +152,8 @@ Common sources of confusion:
 - A token is a credential; scopes (classic PATs) or permissions (fine-grained PATs) define what that credential can do.
 - For scripts and CI, prefer environment variables: `GH_TOKEN` / `GITHUB_TOKEN` for github.com, `GH_ENTERPRISE_TOKEN` for GitHub Enterprise Server. In GitHub Actions, pass the built-in `github.token` as `GH_TOKEN`.
 - GitHub recommends fine-grained PATs over classic PATs whenever possible. Use a classic PAT only when a fine-grained one cannot reach the resource you need.
+
+For token prefixes, the device authorization flow, scope details, expiration, credential storage, and SSH vs HTTPS, see [Authentication & Tokens](/guide/authentication).
 
 ::: tip Further reading
 - `gh auth login` manual: <https://cli.github.com/manual/gh_auth_login>

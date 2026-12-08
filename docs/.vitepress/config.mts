@@ -47,6 +47,7 @@ export default defineConfig({
             text: 'Guide',
             items: [
               { text: 'Getting Started', link: '/guide/getting-started' },
+              { text: 'Authentication & Tokens', link: '/guide/authentication' },
               { text: 'Repositories', link: '/guide/repositories' },
               { text: 'Issues', link: '/guide/issues' },
               { text: 'Pull Requests', link: '/guide/pull-requests' },
@@ -84,6 +85,7 @@ export default defineConfig({
             text: '指南',
             items: [
               { text: '快速开始', link: '/zh-CN/guide/getting-started' },
+              { text: '认证与令牌', link: '/zh-CN/guide/authentication' },
               { text: '仓库管理', link: '/zh-CN/guide/repositories' },
               { text: 'Issue 管理', link: '/zh-CN/guide/issues' },
               { text: 'Pull Request 管理', link: '/zh-CN/guide/pull-requests' },

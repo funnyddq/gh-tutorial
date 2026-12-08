@@ -55,8 +55,6 @@ gh 本身没有内置升级命令，需通过包管理器更新：
 # Winget
 winget upgrade GitHub.cli
 
-# ════════════════════════════════════════════
-
 # Chocolatey
 choco upgrade gh
 ```
@@ -154,6 +152,8 @@ echo %GITHUB_TOKEN% | gh auth login --with-token
 - token 是凭据本身；scope（Classic PAT）或 permission（Fine-grained PAT）决定这个凭据能做什么。
 - 脚本与 CI 优先用环境变量：github.com 用 `GH_TOKEN` / `GITHUB_TOKEN`，GitHub Enterprise Server 用 `GH_ENTERPRISE_TOKEN`。在 GitHub Actions 里可把内置的 `github.token` 传给 `GH_TOKEN`。
 - GitHub 建议尽可能用 Fine-grained PAT 代替 Classic PAT；只有细粒度令牌够不到目标资源时才用经典令牌。
+
+关于令牌前缀、设备授权流程、scope、有效期、凭据存储以及 SSH 与 HTTPS 的区别，详见[认证与令牌](/zh-CN/guide/authentication)。
 
 ::: tip 延伸阅读
 - `gh auth login` 手册：<https://cli.github.com/manual/gh_auth_login>
