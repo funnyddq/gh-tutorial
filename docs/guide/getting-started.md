@@ -21,9 +21,11 @@ brew install gh
   && sudo apt update \
   && sudo apt install gh -y
 
-# Update to the latest version
-gh upgrade
-# Or update via your package manager (brew upgrade gh / winget upgrade GitHub.cli)
+# Update to the latest version (gh has no built-in upgrade command)
+# brew upgrade gh
+# winget upgrade GitHub.cli
+# choco upgrade gh
+# sudo apt update && sudo apt install gh -y
 
 # Show the version
 gh --version

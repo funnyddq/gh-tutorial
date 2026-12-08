@@ -21,9 +21,11 @@ brew install gh
   && sudo apt update \
   && sudo apt install gh -y
 
-# 更新到最新版本
-gh upgrade
-# 或各平台通过包管理器更新（brew upgrade gh / winget upgrade GitHub.cli）
+# 更新到最新版本（gh 本身没有内置升级命令）
+# brew upgrade gh
+# winget upgrade GitHub.cli
+# choco upgrade gh
+# sudo apt update && sudo apt install gh -y
 
 # 查看版本
 gh --version
