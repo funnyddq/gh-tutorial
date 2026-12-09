@@ -275,6 +275,74 @@ git tag v1.0.0 && git push origin v1.0.0
 gh release create v1.0.0 --generate-notes ./dist/*.tar.gz
 ```
 
+### 发布静态站点到 GitHub Pages
+
+GitHub Pages 能把仓库里的静态文件发布成网站。`gh` 没有 `pages` 子命令，用 `gh api` 配置发布源、触发部署并查看状态。
+
+**方式一：GitHub Actions 构建（推荐）**
+
+先加入 `.github/workflows/deploy-pages.yml`：
+
+```yaml
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
+```
+
+把 Pages 的构建来源设为 workflow，推送文件并手动触发一次：
+
+```bash
+gh api -X POST repos/your-user/my-app/pages -f build_type=workflow
+git add .github/workflows/deploy-pages.yml
+git commit -m "ci: deploy pages" && git push
+gh workflow run deploy-pages.yml
+```
+
+拿到站点地址并确认构建结果：
+
+```bash
+gh api repos/your-user/my-app/pages --jq '.html_url'
+gh api repos/your-user/my-app/pages/builds/latest --jq '.status'
+```
+
+**方式二：从分支发布**
+
+如果站点已是纯静态文件（例如把 VitePress 的构建产物推到 `gh-pages` 分支），直接从该分支发布，无需 Actions：
+
+```bash
+gh api -X POST repos/your-user/my-app/pages \
+  -F 'source[branch]=gh-pages' \
+  -F 'source[path]=/'
+```
+
+默认站点地址是 `https://your-user.github.io/my-app/`，自定义域名在仓库 Settings → Pages 里配置。若返回 422，多半是站点已启用——用 `gh api repos/your-user/my-app/pages` 查看现状，已启用时改用 `-X PATCH` 更新配置。
+
 更多命令（缓存、变量、搜索）：[Actions、密钥与搜索](/zh-CN/guide/actions-secrets-search)和[Release 与 Gist](/zh-CN/guide/releases-gists)。
 
 ## 7. 克隆或 Fork 别人的项目

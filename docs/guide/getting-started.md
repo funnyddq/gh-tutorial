@@ -275,6 +275,74 @@ git tag v1.0.0 && git push origin v1.0.0
 gh release create v1.0.0 --generate-notes ./dist/*.tar.gz
 ```
 
+### Publish a static site to GitHub Pages
+
+GitHub Pages turns static files in a repository into a website. `gh` has no `pages` subcommand, so use `gh api` to set the publishing source, trigger a deployment, and check its status.
+
+**Option 1: build with GitHub Actions (recommended)**
+
+Add `.github/workflows/deploy-pages.yml`:
+
+```yaml
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
+```
+
+Point Pages at the workflow, push the file, and trigger one run:
+
+```bash
+gh api -X POST repos/your-user/my-app/pages -f build_type=workflow
+git add .github/workflows/deploy-pages.yml
+git commit -m "ci: deploy pages" && git push
+gh workflow run deploy-pages.yml
+```
+
+Get the site URL and confirm the build result:
+
+```bash
+gh api repos/your-user/my-app/pages --jq '.html_url'
+gh api repos/your-user/my-app/pages/builds/latest --jq '.status'
+```
+
+**Option 2: publish from a branch**
+
+If the site is already plain static files (for example a VitePress build pushed to a `gh-pages` branch), publish straight from that branch — no Actions needed:
+
+```bash
+gh api -X POST repos/your-user/my-app/pages \
+  -F 'source[branch]=gh-pages' \
+  -F 'source[path]=/'
+```
+
+The default URL is `https://your-user.github.io/my-app/`; set a custom domain under Settings → Pages. A 422 usually means the site is already enabled — inspect it with `gh api repos/your-user/my-app/pages` and switch to `-X PATCH` to update the configuration.
+
 More commands (cache, variables, search): [Actions, Secrets & Search](/guide/actions-secrets-search) and [Releases & Gists](/guide/releases-gists).
 
 ## 7. Clone or fork someone else's project

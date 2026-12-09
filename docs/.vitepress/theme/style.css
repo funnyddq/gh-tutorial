@@ -22,9 +22,8 @@
   transition: box-shadow 0.25s ease;
 }
 
-/* Hover and picked tabs share the same raised-frame feedback. */
+/* Hovering a block raises the frame; the effect clears when the mouse leaves. */
 .vp-doc .vp-code-group:hover,
-.vp-doc .vp-code-group.tab-picked,
 .vp-doc div[class*='language-']:not(.vp-code-group div[class*='language-']):hover {
   box-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.32), 0 4px 10px -3px rgba(0, 0, 0, 0.12);
 }
@@ -72,9 +71,8 @@
   background-color: var(--vp-code-block-bg);
 }
 
-/* Hover over a block (or click a tab) → gently deepen the visible panel. */
+/* Hovering a block gently deepens the visible panel; leaving restores it. */
 .vp-doc .vp-code-group:hover div[class*='language-'].active,
-.vp-doc .vp-code-group.tab-picked div[class*='language-'].active,
 .vp-doc div[class*='language-']:not(.vp-code-group div[class*='language-']):hover {
   background-color: var(--vp-code-block-bg);
   background-color: color-mix(in srgb, var(--vp-code-block-bg) 90%, #000);
@@ -82,7 +80,6 @@
 
 /* Dark theme: reversed — the visible panel becomes slightly lighter. */
 html.dark .vp-doc .vp-code-group:hover div[class*='language-'].active,
-html.dark .vp-doc .vp-code-group.tab-picked div[class*='language-'].active,
 html.dark .vp-doc div[class*='language-']:not(.vp-code-group div[class*='language-']):hover {
   background-color: var(--vp-code-block-bg);
   background-color: color-mix(in srgb, var(--vp-code-block-bg) 90%, #fff);
@@ -96,13 +93,43 @@ html.dark .vp-doc div[class*='language-']:not(.vp-code-group div[class*='languag
 /* Copy button stays subtle until hover. */
 .vp-doc div[class*='language-'] .copy {
   opacity: 0.35;
-  transition: opacity 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .vp-doc .vp-code-group:hover .copy,
-.vp-doc .vp-code-group.tab-picked .copy,
 .vp-doc div[class*='language-']:not(.vp-code-group div[class*='language-']):hover .copy {
   opacity: 1;
+}
+
+/* Successful copy flashes green so the action is unmistakable. */
+.vp-doc div[class*='language-'] > button.copy.copied,
+.vp-doc div[class*='language-'] > button.copy:hover.copied {
+  opacity: 1;
+  border-color: #34d399;
+  background-color: #ecfdf5;
+}
+
+.vp-doc div[class*='language-'] > button.copy.copied::before,
+.vp-doc div[class*='language-'] > button.copy:hover.copied::before {
+  border-color: #34d399;
+  background-color: #ecfdf5;
+  color: #059669;
+}
+
+html.dark .vp-doc div[class*='language-'] > button.copy.copied,
+html.dark .vp-doc div[class*='language-'] > button.copy:hover.copied {
+  border-color: #10b981;
+  background-color: #052e26;
+}
+
+html.dark .vp-doc div[class*='language-'] > button.copy.copied::before,
+html.dark .vp-doc div[class*='language-'] > button.copy:hover.copied::before {
+  border-color: #10b981;
+  background-color: #052e26;
+  color: #6ee7b7;
 }
 
 /* Hidden marker comment rendered as a recessed, shadowed groove divider. */
